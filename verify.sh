@@ -40,6 +40,16 @@ check psql         psql --version
 check pg_ctl       pg_ctl --version
 check claude       claude --version
 
+# DEC-022: node must be the official (MSVC) build in /opt/node, not MSYS2's MinGW build.
+if command -v node >/dev/null 2>&1; then
+  node_path="$(command -v node)"
+  node_lib="$(node -p 'process.config.variables.shlib_suffix' 2>/dev/null)"
+  if [[ "$node_path" != /opt/node/* || "$node_lib" == "dll.a" ]]; then
+    printf "  [WARN] node is %s (%s); expected the official build in /opt/node (DEC-022)\n" "$node_path" "$node_lib"
+    missing=1
+  fi
+fi
+
 if [[ $missing -eq 0 ]]; then
   echo "All tools present."
 else

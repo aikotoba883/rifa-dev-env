@@ -65,7 +65,7 @@ if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot 'setup.sh'))) {
     $homeWin = (& $Bash -lc 'cygpath -w ~').Trim()
     $repoDir = Join-Path $homeWin 'ZeNX\rifa-dev-env'
     if (-not (Test-Path (Join-Path $repoDir 'setup.sh'))) {
-        # 改由 PowerShell 直接建立父目錄，避免 Bash 巢狀指令跳脫出錯
+        # Create the parent directory from PowerShell: nested quoting through bash broke here
         $parentDir = Split-Path -Parent $repoDir
         if (-not (Test-Path $parentDir)) {
             New-Item -ItemType Directory -Force -Path $parentDir | Out-Null
